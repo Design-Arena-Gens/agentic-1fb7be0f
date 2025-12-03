@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.25), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.35), transparent 45%),
+    #0b1220;
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.7), rgba(124, 58, 237, 0.7));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+.section-heading {
+  @apply text-3xl font-semibold tracking-tight text-slate-100 md:text-4xl;
+}
+
+.card {
+  @apply gradient-border rounded-3xl bg-slate-900/50 p-6 shadow-highlight backdrop-blur;
+}
